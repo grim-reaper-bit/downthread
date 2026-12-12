@@ -155,15 +155,16 @@
         </tr>
         <tr>
           <td>Occasionally, a payment event that could not be applied automatically (for example a refund
-            that arrived before its payment): the event as the payment processor sent it, which can include
-            the billing name, email address and phone number you entered at its checkout</td>
+            that arrived before its payment): the event as the payment processor sent it, which includes your
+            account id and the email address the checkout was opened with, and can include the billing name and
+            phone number you entered at its checkout</td>
           <td data-label="Where">Our database (Supabase)</td>
           <td data-label="Why">So the owner can settle it by hand and nothing paid for, or refunded, is
             lost.</td>
         </tr>
         <tr>
-          <td>If you subscribe with a discount code: the code, whether it is held for a checkout you opened
-            or used by a payment, that checkout's id, and when</td>
+          <td>If you subscribe with a discount code: your account id, the code, whether it is held for a
+            checkout you opened or used by a payment, that checkout's id, and when</td>
           <td data-label="Where">Our database (Supabase)</td>
           <td data-label="Why">A code can be used by a limited number of accounts, once each, so its uses
             are counted on our side. A checkout left unpaid for an hour is closed and its hold released.</td>
@@ -191,6 +192,31 @@
       you visit cannot read it. Removing the extension removes all of it, and you can clear the run
       history from the panel at any time.</div>
 
+    <h3 id="clearing">What signing out clears, and what it does not</h3>
+    <p>Signing out clears your Downthread sign-in (the access and refresh tokens), the last answer about your pass, and the
+      note that a checkout was opened. It does not clear anything else the extension keeps in your browser. To clear the rest:</p>
+    <div class="scrollx" tabindex="0" role="region" aria-label="How to clear each kind of stored data, scrolls sideways">
+      <table class="php">
+        <thead><tr><th scope="col">Stored in your browser</th><th scope="col">Cleared by signing out?</th><th scope="col">How to clear it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sign-in, cached pass answer, checkout note</th><td>Yes</td><td>Sign out in the popup.</td></tr>
+          <tr><th scope="row">Run history (recent exports, with their comments)</th><td>No</td><td>Open the exporter panel on that
+            platform and use "Forget this export" on each saved export, or remove the extension.</td></tr>
+          <tr><th scope="row">Bulk export batch, its links and comments</th><td>No</td><td>On the Bulk export page, press "Clear
+            stored data", or start a new batch, or remove the extension.</td></tr>
+          <tr><th scope="row">Bulk's list of posts already exported</th><td>No</td><td>On the Bulk export page, press "Forget them",
+            or remove the extension.</td></tr>
+          <tr><th scope="row">YouTube API key</th><td>No</td><td>Replace it with "Change" in the YouTube panel; to delete it,
+            remove the extension.</td></tr>
+          <tr><th scope="row">Panel settings and the resume checkpoint</th><td>No</td><td>Remove the extension. A checkpoint is
+            also replaced when a new run starts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Removing the extension (in Chrome: Extensions, then Remove) deletes everything it stored in that browser. The sign-in
+      fingerprint kept in Chrome sync storage, if any, is removed as described in the table above. Exported files in your
+      Downloads folder are yours and are never touched.</p>
+
     <h2>What it does not do</h2>
     <ul class="bul">
       <li><strong>No comment ever leaves your machine.</strong> Not one line of exported text, not an
@@ -217,15 +243,18 @@
         are stored in your browser's extension storage so you stay signed in, as the table above says.
         Signing out deletes them.</li>
       <li><strong>No selling or sharing.</strong> Your email is used to identify your pass
-        and for nothing else. It is not sold, not shared, not mailed to, and not used for any
-        purpose unrelated to running your account.</li>
+        and for nothing else. It is not sold, not used for marketing, and not used for any purpose
+        unrelated to running your account. It is shared only with PayMongo when you open a checkout,
+        so PayMongo can send your receipt, and we write to it only to answer you.</li>
       <li><strong>No remote code.</strong> Everything it runs ships inside the extension package and
         is reviewable in the source repository. Nothing is fetched and executed at runtime.</li>
-      <li><strong>Nothing is collected until you press Export.</strong> On the supported sites a
-        small reader does start with the page, and watches for the comment requests the page makes
-        anyway — that is how the exporter learns the shape of the request it will later repeat. It
-        reads nothing else, keeps nothing outside that tab, and exports nothing until you ask. It
-        stops when the run ends or you press Stop.</li>
+      <li><strong>Before you press Export, nothing is saved or sent.</strong> On the supported sites a
+        small reader starts with the page and reads the comment responses the page receives anyway —
+        that is how the exporter learns the shape of the request it will later repeat, and how it can
+        include comments the page has already loaded. What it reads is held only in that tab's memory,
+        is not written to storage, is not sent anywhere, and is gone when the tab closes. Exporting,
+        saving to your run history and the requests for further comments begin only when you press
+        Export, and stop when the run ends or you press Stop.</li>
     </ul>
 
     <h2 id="network">Network requests it makes</h2>
@@ -261,11 +290,9 @@
       checkout for your account and you pay on PayMongo's own page. PayMongo collects your payment details, and the billing
       details its checkout asks for, under its own privacy policy. It then tells our server the payment succeeded, with the
       record listed in the table above. We never receive your card number, security code or e-wallet login.</p>
-    <p><strong>Planned, not in use — Paddle.</strong> We intend to offer checkout in US dollars through Paddle.com, which would
-      act as merchant of record for those orders: it would collect your payment and billing details, calculate tax and process
-      the payment under <a href="https://www.paddle.com/legal/privacy">its own privacy policy</a>, and tell us the order details
-      we need to apply your pass. Paddle is not processing any Downthread payments today. This policy will be updated before it
-      does.</p>
+    <p><strong>Planned, not in use — checkout in US dollars.</strong> We plan to offer checkout in US dollars. It is not
+      available, and no other payment provider processes Downthread payments today. Before it opens, this policy will be
+      updated to name the provider, what it collects and what it tells us.</p>
 
     <h2 id="website">This website</h2>
     <p>This website is a set of static pages hosted on GitHub Pages. It has no sign-in, no forms, no analytics, no advertising
@@ -334,11 +361,17 @@
 
     <h2 id="retention">How long we keep it</h2>
     <ul class="bul">
-      <li>Everything the extension stores in your browser stays there until you clear it, sign out, or remove the extension,
-        as described above.</li>
-      <li>Your account, pass record and payment records are kept while you have an account, and deleted when it is deleted.</li>
-      <li>Records of refunds and of payment events that needed settling by hand are not linked to your account id and are kept
-        after an account is deleted for as long as tax and accounting rules require, and no longer than 10 years, so that payments and refunds stay accountable.</li>
+      <li>What the extension stores in your browser stays there until you clear it as described in
+        <a class="guide-link" href="#clearing">What signing out clears</a>, or remove the extension.</li>
+      <li>Your account, your pass record and the payment records attached to your account are kept while you have an account,
+        and deleted when it is deleted.</li>
+      <li>Three kinds of record are <strong>not</strong> removed automatically when an account is deleted: refund records (the
+        payment id, amount and outcome); payment events that needed settling by hand, kept as the payment processor sent them,
+        which include your account id and email address and can include billing details; and discount code uses, which include
+        your account id. They are kept only for as long as they are needed for those purposes: to settle payments, refunds,
+        chargebacks and disputes, to prevent a payment, refund or discount code from being counted twice, and to meet tax and
+        accounting obligations. There is currently no automated deletion schedule for these records. You can ask what we hold
+        about you, or ask for its deletion, under <a class="guide-link" href="#rights">Your rights</a>.</li>
       <li>Emails you send us are kept as long as needed to deal with your request and any follow-up.</li>
       <li>PayMongo, Google and Supabase keep their own records under their own policies.</li>
     </ul>
@@ -357,15 +390,18 @@
     <h2 id="delete">Deleting your account</h2>
     <p>Signing out removes the token and the cached answer from your browser immediately. To have
       the account itself deleted — your email address and pass record — write to the address
-      below and it will be removed, along with anything attached to it. Exports you have already
-      saved are yours and were never ours to delete.</p>
+      below and it will be removed, along with the records attached to it, apart from the payment
+      records described under <a class="guide-link" href="#retention">How long we keep it</a>. Exports
+      you have already saved are yours and were never ours to delete.</p>
     <ol class="num">
       <li>Email <a href="mailto:downthread.support@gmail.com?subject=Delete%20my%20account">downthread.support@gmail.com</a>
         with the subject "Delete my account", from the Google account address you signed in with, or including it.</li>
       <li>We may ask you to confirm the request comes from you.</li>
-      <li>We delete your account, your pass record and the payment records linked to it, and confirm by email. Any pass still
-        running ends when the account is deleted.</li>
-      <li>Remove the extension, or sign out, to clear what it stored in your browser.</li>
+      <li>We delete your account, your pass record and the payment records attached to it, and confirm by email. Any pass still
+        running ends when the account is deleted. The records listed under <a class="guide-link" href="#retention">How long we
+        keep it</a> are handled as described there.</li>
+      <li>Sign out, then clear or remove what the extension stored in your browser as described in
+        <a class="guide-link" href="#clearing">What signing out clears</a>.</li>
     </ol>
 
     <h2 id="contact">Changes and contact</h2>

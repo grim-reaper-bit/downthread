@@ -58,10 +58,11 @@
   <section style="padding-block:56px 0" class="rv" aria-labelledby="plans-h">
     <h2 id="plans-h" class="sr">Plans</h2>
 <div data-bill>
-  <div class="status" role="note"><i aria-hidden="true"></i><p style="margin:0"><b>The US dollar prices below are planned and not on sale yet.</b>
-    Checkout in US dollars, through our payment partner Paddle, is being set up and is not open.
-    Today a pass is bought inside the extension, in Philippine pesos, through PayMongo:
-    <a class="guide-link" href="pricing.html#buy">how to buy today</a>.</p></div>
+  <div class="status" role="note"><i aria-hidden="true"></i><p style="margin:0"><b>On sale now, in Philippine pesos:</b> Premium ₱399 for 30 days or ₱3,990 for 365 days;
+    Premium + Bulk ₱598 or ₱5,980. Bought inside the extension through PayMongo:
+    <a class="guide-link" href="pricing.html#buy">how to buy today</a>.<br>
+    <b>The US dollar prices below are planned and not on sale yet.</b> Checkout in US dollars is not open yet; these
+    prices show what it is planned to cost.</p></div>
   <div class="bill-row">
     <div class="bill" role="group" aria-label="Pass length">
       <button type="button" data-term="m" aria-pressed="true">30 days</button>
@@ -76,11 +77,12 @@
         <div class="plan-price"><b data-price>$0</b><span data-per>forever</span></div>
         <p class="plan-alt" data-alt>No payment, no time limit.</p>
         <p class="plan-desc">Every feature of a single export, up to 200 comments per post.</p>
+        <p class="plan-php"><b>Available now:</b> free in the extension, no account needed</p>
         <ul class="ticks">
           <li>Up to 200 comments per post, replies included, in each export</li>
           <li>Facebook, YouTube, TikTok, Instagram and X</li>
           <li>CSV and JSON, with authors, timestamps, likes and the thread structure</li>
-          <li>A run report: the platform's count, what was exported, and every shortfall</li>
+          <li>A run report: what was exported, the platform's own count where it shows one, and whether the run reached the end</li>
           <li>Bulk export trial: sign in and your first batch of up to 3 links is free, with no comment limit, once per account</li>
         </ul>
         <div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/bbjhkmainlkhbjobciniddmndbjagfmn">Add to Chrome <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9m0 0 3.4-3.4M8 11 4.6 7.6M2.5 13.5h11"/></svg></span></a></div>
@@ -92,6 +94,7 @@
         <div class="plan-price"><b data-price>$6.99</b><span data-per>/ 30 days</span></div>
         <p class="plan-alt" data-alt>or $59.99 for 365 days · <span class="plan-save">29% less per day</span></p>
         <p class="plan-desc">No comment limit, on all five platforms, for as long as the pass runs.</p>
+        <p class="plan-php"><b>On sale now:</b> ₱399 / 30 days · ₱3,990 / 365 days, in the extension</p>
         <ul class="ticks">
           <li>Everything in Free, without the 200-comment limit</li>
           <li>30 or 365 days from purchase; a second pass starts when the first ends</li>
@@ -108,6 +111,7 @@
         <div class="plan-price"><b data-price>$9.99</b><span data-per>/ 30 days</span></div>
         <p class="plan-alt" data-alt>or $89.99 for 365 days · <span class="plan-save">26% less per day</span></p>
         <p class="plan-desc">Premium, plus Bulk export: many Facebook, Instagram and TikTok posts in one run, one merged file.</p>
+        <p class="plan-php"><b>On sale now:</b> ₱598 / 30 days · ₱5,980 / 365 days, in the extension</p>
         <ul class="ticks">
           <li>Everything in Premium</li>
           <li>Bulk export (Facebook, Instagram, TikTok): paste post links into Chrome's side panel, exported one after another</li>
@@ -119,8 +123,7 @@
     </div>
   </div>
   <p class="plan-fine" style="margin-top:18px">Savings compare the price per day of a 365-day pass with a 30-day pass. When USD checkout opens,
-    tax is worked out by Paddle from your location: included in the price in most countries, added at checkout in some, such as the
-    United States. No export can promise every comment: what Downthread can read depends on what each platform makes available to your session.</p>
+    any sales tax or VAT will depend on your location, and the checkout will show it and the total before you pay. No export can promise every comment: what Downthread can read depends on what each platform makes available to your session.</p>
 </div>
   </section>
 
@@ -135,7 +138,7 @@
           <tr><th scope="row">Platforms</th><td colspan="3">Facebook, YouTube, TikTok, Instagram and X on every plan. YouTube needs your own free YouTube Data API key (<a class="guide-link" href="youtube-api-key.html">guide</a>).</td></tr>
           <tr><th scope="row">CSV and JSON files</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
           <tr><th scope="row">Replies and thread structure</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Run report with the platform's count and every shortfall</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Run report: what was exported, the platform's count where shown, complete or partial</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
           <tr><th scope="row">Bulk export (Facebook, Instagram, TikTok)</th><td>One free batch of up to 3 links per account, signed in</td><td>Add it to a running pass, prorated</td><td>Included</td></tr>
           <tr><th scope="row">Account</th><td>Not needed</td><td>Sign in with Google</td><td>Sign in with Google</td></tr>
           <tr><th scope="row">Length</th><td>No time limit</td><td>30 or 365 days</td><td>30 or 365 days</td></tr>
@@ -170,27 +173,35 @@
 
     <h3 id="addon">Adding Bulk export to a pass you already have</h3>
     <ul class="bul">
-      <li>Bulk export is an add-on to a Premium pass, not a separate subscription. It needs a running pass, and it ends when
-        that pass ends.</li>
-      <li>Added later, it is charged only for the days your pass has left: each remaining day at the add-on's daily rate for
-        your pass's length (the 30-day or 365-day add-on price divided by its days), with a small minimum charge (currently ₱20).</li>
+      <li>Bulk export is an add-on to a Premium pass, not a separate subscription. It needs a running pass, and it never runs
+        past the end of your pass time.</li>
+      <li>Added later, it is charged only for the days from now (or from the end of Bulk time you already bought) to the end of
+        your pass time, including any pass you have queued after the current one: each day at the add-on's daily rate for your
+        pass's length (the 30-day or 365-day add-on price divided by its days), with a small minimum charge (currently ₱20).</li>
       <li>At the standard rate the add-on costs ₱199 for a full 30 days or ₱1,990 for a full 365 days. The popup shows the exact
         prorated amount before you pay.</li>
-      <li>Buying Premium + Bulk while a Premium pass is running covers the days left on that pass with Bulk as well, and adds
-        the new period after it.</li>
+      <li><strong>Renewing with Premium only does not extend Bulk.</strong> The new pass starts when the current one ends, and
+        Bulk still ends on the date you bought it to. To keep Bulk, buy Premium + Bulk, or add Bulk once the new pass is queued
+        or running (prorated as above).</li>
+      <li><strong>Buying Premium + Bulk while a pass is running</strong> charges three parts: the new pass, Bulk for the new
+        pass's whole period, and Bulk for any days left on your current pass that Bulk does not cover yet, at your current
+        pass's daily add-on rate. For example, with 10 days left on a 30-day pass without Bulk, a 30-day Premium + Bulk at the
+        standard rate costs ₱399 + ₱199 + 10 × (₱199 ÷ 30) = ₱664.33. If Bulk already covers those days, that part is zero.</li>
+      <li>The popup shows the total amount and how many days of Bulk it covers before you pay; it does not list each part
+        separately.</li>
       <li>The free trial, signed in, is one batch of up to 3 links with no comment limit, once per Google account.</li>
     </ul>
 
     <h3 id="tax">Taxes</h3>
     <p>For PayMongo payments, the peso amount shown in the popup before payment is the total you pay. For the planned USD
-      checkout, Paddle will act as the merchant of record and calculate sales tax or VAT from your location: in most countries it is
-      included in the price shown, and in some, such as the United States, it is added at checkout. The checkout will show the tax
-      and the total before you pay.</p>
+      checkout, any sales tax or VAT will depend on your location. The checkout will show the tax and the total before you pay,
+      and these pages will say how tax is handled before it opens.</p>
 
     <h3 id="coverage">What a pass does not change</h3>
     <p>A pass removes the 200-comment limit. It does not give access to anything your own browser session cannot already open,
-      and it cannot make a platform serve comments it withholds. Coverage depends on what each platform makes available; every
-      export's report gives the platform's count beside what was exported, and marks a run PARTIAL when it could not reach the end.</p>
+      and it cannot make a platform serve comments it withholds. Coverage depends on what each platform makes available. Each
+      export's report says what was exported, gives the platform's own count where the platform shows one, and marks a run
+      PARTIAL, with the reason, when it could not reach the end. Where the two counts differ, the report cannot always say why.</p>
 
     <h3>Questions</h3>
     <ul class="bul">

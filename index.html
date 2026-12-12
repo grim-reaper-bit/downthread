@@ -166,8 +166,9 @@
     <div class="shell rv"><div class="core step">
       <span class="n">03</span>
       <h3>Read the run report</h3>
-      <p>A plain-text account of what happened: what the platform claims, what was exported, and
-        every shortfall named. Paste it beside the file as your evidence.</p>
+      <p>A plain-text account of what happened: what was exported, what the platform claims where it
+        shows a count, and the shortfalls it detected, with a reason where one is known. The cause of
+        a difference cannot always be determined. Paste it beside the file as your evidence.</p>
     </div></div>
   </div>
 
@@ -456,10 +457,11 @@
   </div>
 <!-- plans:start -->
 <div data-bill>
-  <div class="status" role="note"><i aria-hidden="true"></i><p style="margin:0"><b>The US dollar prices below are planned and not on sale yet.</b>
-    Checkout in US dollars, through our payment partner Paddle, is being set up and is not open.
-    Today a pass is bought inside the extension, in Philippine pesos, through PayMongo:
-    <a class="guide-link" href="pricing.html#buy">how to buy today</a>.</p></div>
+  <div class="status" role="note"><i aria-hidden="true"></i><p style="margin:0"><b>On sale now, in Philippine pesos:</b> Premium ₱399 for 30 days or ₱3,990 for 365 days;
+    Premium + Bulk ₱598 or ₱5,980. Bought inside the extension through PayMongo:
+    <a class="guide-link" href="pricing.html#buy">how to buy today</a>.<br>
+    <b>The US dollar prices below are planned and not on sale yet.</b> Checkout in US dollars is not open yet; these
+    prices show what it is planned to cost.</p></div>
   <div class="bill-row">
     <div class="bill" role="group" aria-label="Pass length">
       <button type="button" data-term="m" aria-pressed="true">30 days</button>
@@ -474,11 +476,12 @@
         <div class="plan-price"><b data-price>$0</b><span data-per>forever</span></div>
         <p class="plan-alt" data-alt>No payment, no time limit.</p>
         <p class="plan-desc">Every feature of a single export, up to 200 comments per post.</p>
+        <p class="plan-php"><b>Available now:</b> free in the extension, no account needed</p>
         <ul class="ticks">
           <li>Up to 200 comments per post, replies included, in each export</li>
           <li>Facebook, YouTube, TikTok, Instagram and X</li>
           <li>CSV and JSON, with authors, timestamps, likes and the thread structure</li>
-          <li>A run report: the platform's count, what was exported, and every shortfall</li>
+          <li>A run report: what was exported, the platform's own count where it shows one, and whether the run reached the end</li>
           <li>Bulk export trial: sign in and your first batch of up to 3 links is free, with no comment limit, once per account</li>
         </ul>
         <div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/bbjhkmainlkhbjobciniddmndbjagfmn">Add to Chrome <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9m0 0 3.4-3.4M8 11 4.6 7.6M2.5 13.5h11"/></svg></span></a></div>
@@ -490,6 +493,7 @@
         <div class="plan-price"><b data-price>$6.99</b><span data-per>/ 30 days</span></div>
         <p class="plan-alt" data-alt>or $59.99 for 365 days · <span class="plan-save">29% less per day</span></p>
         <p class="plan-desc">No comment limit, on all five platforms, for as long as the pass runs.</p>
+        <p class="plan-php"><b>On sale now:</b> ₱399 / 30 days · ₱3,990 / 365 days, in the extension</p>
         <ul class="ticks">
           <li>Everything in Free, without the 200-comment limit</li>
           <li>30 or 365 days from purchase; a second pass starts when the first ends</li>
@@ -506,6 +510,7 @@
         <div class="plan-price"><b data-price>$9.99</b><span data-per>/ 30 days</span></div>
         <p class="plan-alt" data-alt>or $89.99 for 365 days · <span class="plan-save">26% less per day</span></p>
         <p class="plan-desc">Premium, plus Bulk export: many Facebook, Instagram and TikTok posts in one run, one merged file.</p>
+        <p class="plan-php"><b>On sale now:</b> ₱598 / 30 days · ₱5,980 / 365 days, in the extension</p>
         <ul class="ticks">
           <li>Everything in Premium</li>
           <li>Bulk export (Facebook, Instagram, TikTok): paste post links into Chrome's side panel, exported one after another</li>
@@ -517,8 +522,7 @@
     </div>
   </div>
   <p class="plan-fine" style="margin-top:18px">Savings compare the price per day of a 365-day pass with a 30-day pass. When USD checkout opens,
-    tax is worked out by Paddle from your location: included in the price in most countries, added at checkout in some, such as the
-    United States. No export can promise every comment: what Downthread can read depends on what each platform makes available to your session.</p>
+    any sales tax or VAT will depend on your location, and the checkout will show it and the total before you pay. No export can promise every comment: what Downthread can read depends on what each platform makes available to your session.</p>
 </div>
 <!-- plans:end -->
 </section>
@@ -563,9 +567,12 @@
         immediately with everything gathered and marks it PARTIAL.</p></div></details>
 
     <details class="rv"><summary>Where does the exported data go?<span class="pm"></span></summary>
-      <div class="ans"><p>Your Downloads folder, and nowhere else. Our server is only ever asked
-        whether your pass is current; no comment, post or file is ever sent to it.
-        Settings, your YouTube key, the resume checkpoint and a short local run history live in your
+      <div class="ans"><p>To your Downloads folder, and nowhere outside your browser. A copy also stays in the
+        extension's own storage: your last exports, as the run history, and the comments of a Bulk
+        batch until you clear it or start a new one. Our server is only asked about
+        your account: signing in, whether your pass is current, opening a checkout and starting the
+        free Bulk trial. No comment, post or file is ever sent to it.
+        That storage, with your settings, YouTube key and the resume checkpoint, is your
         browser's own extension storage, which the web pages you visit cannot read. Uninstalling
         removes all of it. <a href="privacy.html" style="color:var(--iris)">Full privacy policy</a>.</p></div></details>
 
