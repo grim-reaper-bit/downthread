@@ -242,10 +242,14 @@
         to Downthread, the access and refresh tokens of that sign-in (issued by Supabase, through Google)
         are stored in your browser's extension storage so you stay signed in, as the table above says.
         Signing out deletes them.</li>
-      <li><strong>No selling or sharing.</strong> Your email is used to identify your pass
-        and for nothing else. It is not sold, not used for marketing, and not used for any purpose
-        unrelated to running your account. It is shared only with PayMongo when you open a checkout,
-        so PayMongo can send your receipt, and we write to it only to answer you.</li>
+      <li><strong>No sale of personal information.</strong> We do not sell your personal information, and
+        your email address is not used for marketing or advertising. It is used for three things: to manage
+        your account (it identifies you when you sign in and links your pass to you); for support (we write
+        to it to answer you, including about a payment, a refund or a request about your account); and for
+        payment receipts (when you open a checkout, it is passed to PayMongo, which emails you the receipt
+        for your payment). Apart from the providers named in this policy that host the account (Supabase,
+        with sign-in through Google) and take payments (PayMongo), it is not shared with anyone, unless the
+        law requires it.</li>
       <li><strong>No remote code.</strong> Everything it runs ships inside the extension package and
         is reviewable in the source repository. Nothing is fetched and executed at runtime.</li>
       <li><strong>Before you press Export, nothing is saved or sent.</strong> On the supported sites a
@@ -368,10 +372,12 @@
       <li>Three kinds of record are <strong>not</strong> removed automatically when an account is deleted: refund records (the
         payment id, amount and outcome); payment events that needed settling by hand, kept as the payment processor sent them,
         which include your account id and email address and can include billing details; and discount code uses, which include
-        your account id. They are kept only for as long as they are needed for those purposes: to settle payments, refunds,
-        chargebacks and disputes, to prevent a payment, refund or discount code from being counted twice, and to meet tax and
-        accounting obligations. There is currently no automated deletion schedule for these records. You can ask what we hold
-        about you, or ask for its deletion, under <a class="guide-link" href="#rights">Your rights</a>.</li>
+        your account id. They are kept so that payments, refunds, chargebacks and disputes can be settled, so that a payment,
+        refund or discount code is not counted twice, and for tax and accounting. We have not yet set a fixed retention period
+        or a deletion procedure for these records, and nothing deletes them automatically, so at present they stay in our
+        database. You can ask what we hold about you, or ask for its deletion, under
+        <a class="guide-link" href="#rights">Your rights</a>; we answer each request individually and tell you what, if
+        anything, has to be kept and why.</li>
       <li>Emails you send us are kept as long as needed to deal with your request and any follow-up.</li>
       <li>PayMongo, Google and Supabase keep their own records under their own policies.</li>
     </ul>
@@ -397,7 +403,8 @@
       <li>Email <a href="mailto:downthread.support@gmail.com?subject=Delete%20my%20account">downthread.support@gmail.com</a>
         with the subject "Delete my account", from the Google account address you signed in with, or including it.</li>
       <li>We may ask you to confirm the request comes from you.</li>
-      <li>We delete your account, your pass record and the payment records attached to it, and confirm by email. Any pass still
+      <li>We delete your account by hand, which also removes your pass record and the payment records attached to it, and
+        confirm by email. Any pass still
         running ends when the account is deleted. The records listed under <a class="guide-link" href="#retention">How long we
         keep it</a> are handled as described there.</li>
       <li>Sign out, then clear or remove what the extension stored in your browser as described in
