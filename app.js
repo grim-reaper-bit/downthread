@@ -204,3 +204,41 @@
     });
   });
 })();
+
+/* ---- pricing: 30 days or 365 days ------------------------------------------------------------
+ * The markup already shows the 30-day price and, beside it, the 365-day one, so the page is complete
+ * without this. The switch only changes which one leads. The saving is worked out here from the same
+ * two numbers the card shows, never typed by hand: the 365-day price per day against the 30-day price
+ * per day. */
+(function () {
+  'use strict';
+  var groups = Array.prototype.slice.call(document.querySelectorAll('[data-bill]'));
+  if (!groups.length) return;
+  var money = function (n) { return n === 0 ? '$0' : '$' + n.toFixed(2); };
+  var lessPerDay = function (m, y) { return Math.round((1 - (y / 365) / (m / 30)) * 100); };
+  groups.forEach(function (root) {
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('.bill button'));
+    var set = function (term) {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.term === term ? 'true' : 'false'); });
+      Array.prototype.slice.call(root.querySelectorAll('[data-m]')).forEach(function (card) {
+        var m = parseFloat(card.dataset.m), y = parseFloat(card.dataset.y);
+        var price = card.querySelector('[data-price]');
+        var per = card.querySelector('[data-per]');
+        var alt = card.querySelector('[data-alt]');
+        if (m === 0) return;   // Free: no term
+        var pct = lessPerDay(m, y);
+        if (term === 'y') {
+          price.textContent = money(y);
+          per.textContent = '/ 365 days';
+          alt.innerHTML = 'or ' + money(m) + ' for 30 days · <span class="plan-save">' + pct + '% less per day</span> on 365 days';
+        } else {
+          price.textContent = money(m);
+          per.textContent = '/ 30 days';
+          alt.innerHTML = 'or ' + money(y) + ' for 365 days · <span class="plan-save">' + pct + '% less per day</span>';
+        }
+      });
+    };
+    buttons.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.term); }); });
+    set('m');
+  });
+})();

@@ -19,11 +19,12 @@
 <div class="nav">
   <div class="nav-pill">
     <a class="brand" href="index.html"><img src="icon.png" alt=""> Downthread</a>
-    <nav class="nav-links">
-      <a href="index.html#how">How it works</a>
-      <a href="index.html#data">What you get</a>
-      <a href="index.html#limits">Limits</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#data">Features</a>
+      <a href="index.html#platforms">Platforms</a>
+      <a href="pricing.html">Pricing</a>
       <a href="index.html#faq">FAQ</a>
+      <a href="support.html">Support</a>
     </nav>
     <a class="btn btn-primary" href="index.html#get">Install
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9m0 0 3.4-3.4M8 11 4.6 7.6M2.5 13.5h11"/></svg></span>
@@ -33,27 +34,46 @@
 </div>
 
 <div class="sheet">
-  <a href="index.html#how">How it works</a>
-  <a href="index.html#data">What you get</a>
-  <a href="index.html#limits">Limits</a>
+  <a href="index.html#data">Features</a>
+  <a href="index.html#platforms">Platforms</a>
+  <a href="pricing.html">Pricing</a>
   <a href="index.html#faq">FAQ</a>
+  <a href="support.html">Support</a>
   <a href="index.html#get">Install</a>
+  <div class="sheet-legal">
+    <a href="terms.html">Terms and Conditions</a>
+    <a href="privacy.html" aria-current="page">Privacy Policy</a>
+    <a href="refunds.html">Refund Policy</a>
+  </div>
 </div>
 
 <main class="wrap doc">
   <div class="rv">
-    <span class="eyebrow"><span class="dot"></span> Privacy policy · 23 September 2026</span>
+    <span class="eyebrow"><span class="dot"></span> Privacy Policy · Updated 12 December 2026</span>
     <h1 class="h-lead" style="margin:26px 0 24px">Your exports never leave your browser.</h1>
     <p class="lede">The comments you export are read in the tab you already have open and written
       straight to your Downloads folder. They are never uploaded, never sent to us, and never seen
       by anyone but you.</p>
     <p class="lede" style="margin-top:18px">Two things do leave your browser, and this page is
       precise about both: the requests the extension makes to the platform you are exporting from,
-      and — only if you create an account — your email address and whether you have a paid pass.</p>
+      and — only if you create an account — your email address, whether you have a paid pass, and the
+      record of what you paid for it.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#who">Who we are</a><a href="#reads">What it reads</a><a href="#stores">What it stores</a>
+      <a href="#network">Network requests</a><a href="#payments">Payments</a><a href="#website">This website</a>
+      <a href="#permissions">Permissions</a><a href="#retention">How long we keep it</a><a href="#rights">Your rights</a>
+      <a href="#delete">Deleting your account</a><a href="#contact">Contact</a>
+    </nav>
   </div>
 
   <section style="padding-block:0" class="rv">
-    <h2>What it reads</h2>
+    <h2 id="who">Who we are</h2>
+    <p>Downthread is operated by Alvin Rey B Baydal, an individual based in
+      the Philippines, who is responsible for the personal information described here
+      ("we", "us"). Contact: <a href="mailto:downthread.support@gmail.com">downthread.support@gmail.com</a>. This policy
+      covers the Downthread extension, a Downthread account, and this website.</p>
+
+    <h2 id="reads">What it reads</h2>
     <p>When you export a post, the extension reads the comment data that page is already receiving
       from its own site — the same responses your browser loads as you scroll. It works only inside
       your own signed-in session and only on the sites listed in its permissions. It cannot see
@@ -68,7 +88,7 @@
       exports is also kept in your own browser, as your run history (below), until you delete it or
       newer exports replace it. It is never sent anywhere.</p>
 
-    <h2>What it stores, and where</h2>
+    <h2 id="stores">What it stores, and where</h2>
     <table class="tbl">
       <thead><tr><th>What</th><th>Where</th><th>Why</th></tr></thead>
       <tbody>
@@ -124,6 +144,22 @@
           <td data-label="Where">Our database (Supabase)</td>
           <td data-label="Why">The trial is one batch per account, so it has to be remembered somewhere
             other than your browser. The links themselves are not sent.</td>
+        </tr>
+        <tr>
+          <td>If you buy a pass: for each payment, the payment processor's checkout and payment ids, the
+            amount, what was bought (Premium or the add-on, and for how many days), the dates it covers, and
+            any refund of it</td>
+          <td data-label="Where">Our database (Supabase)</td>
+          <td data-label="Why">To apply the pass you paid for, to stop one payment being counted twice, to
+            correct a pass, and to handle refunds. No card or e-wallet details are ever received.</td>
+        </tr>
+        <tr>
+          <td>Occasionally, a payment event that could not be applied automatically (for example a refund
+            that arrived before its payment): the event as the payment processor sent it, which can include
+            the billing name, email address and phone number you entered at its checkout</td>
+          <td data-label="Where">Our database (Supabase)</td>
+          <td data-label="Why">So the owner can settle it by hand and nothing paid for, or refunded, is
+            lost.</td>
         </tr>
         <tr>
           <td>If you subscribe with a discount code: the code, whether it is held for a checkout you opened
@@ -192,7 +228,7 @@
         stops when the run ends or you press Stop.</li>
     </ul>
 
-    <h2>Network requests it makes</h2>
+    <h2 id="network">Network requests it makes</h2>
     <p>Four kinds, and no others. All of them come from your own browser.</p>
     <ul class="bul">
       <li>Requests to the platform you are exporting from — Facebook, TikTok, Instagram or X — of the
@@ -217,9 +253,30 @@
       pass records are held by <a href="https://supabase.com/privacy">Supabase</a> on our
       behalf. Payment is handled by <a href="https://www.paymongo.com/privacy">PayMongo</a>, who take your
       card or e-wallet details directly on their own checkout page; we never see them. What comes
-      back to us is that a payment succeeded, and the date your access runs out.</div>
+      back to us is the payment record described in the table above, so the pass can be applied.</div>
 
-    <h2>Why each permission is asked for</h2>
+    <h2 id="payments">Payments</h2>
+    <p><strong>In use today — PayMongo.</strong> Passes are bought inside the extension, in Philippine pesos, through
+      <a href="https://www.paymongo.com/privacy">PayMongo</a>. When you press Subscribe, our server asks PayMongo to open a
+      checkout for your account and you pay on PayMongo's own page. PayMongo collects your payment details, and the billing
+      details its checkout asks for, under its own privacy policy. It then tells our server the payment succeeded, with the
+      record listed in the table above. We never receive your card number, security code or e-wallet login.</p>
+    <p><strong>Planned, not in use — Paddle.</strong> We intend to offer checkout in US dollars through Paddle.com, which would
+      act as merchant of record for those orders: it would collect your payment and billing details, calculate tax and process
+      the payment under <a href="https://www.paddle.com/legal/privacy">its own privacy policy</a>, and tell us the order details
+      we need to apply your pass. Paddle is not processing any Downthread payments today. This policy will be updated before it
+      does.</p>
+
+    <h2 id="website">This website</h2>
+    <p>This website is a set of static pages hosted on GitHub Pages. It has no sign-in, no forms, no analytics, no advertising
+      and sets no cookies of its own. As with any website, the host receives technical information such as your IP address and
+      browser type when a page is requested, and may keep it in its logs for security, under
+      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy
+      statement</a>. The pages load their typeface from Google Fonts, so your browser also requests it from Google, under
+      <a href="https://policies.google.com/privacy">Google's privacy policy</a>. If you email us, we receive your email address
+      and what you write, and use them only to answer you.</p>
+
+    <h2 id="permissions">Why each permission is asked for</h2>
     <table class="tbl">
       <thead><tr><th>Permission</th><th>Reason</th></tr></thead>
       <tbody>
@@ -263,27 +320,99 @@
       the usual obligations apply — consent where required, care with identifying details, and storage
       appropriate to the sensitivity of what you collected.</p>
 
-    <h2>Deleting your account</h2>
+    <h2>Why we use it, and on what basis</h2>
+    <ul class="bul">
+      <li><strong>To provide what you asked for</strong> — your account, your pass and the bulk export trial — and to answer
+        your messages: this is needed to perform our agreement with you.</li>
+      <li><strong>To keep payment and refund records</strong> and prevent a pass, trial or discount code being misused: our
+        legitimate interest in running the service fairly, and any legal duty to keep records.</li>
+      <li>We do not use your information for advertising or profiling, do not sell it, and do not share it except with the
+        services named on this page, which act for us, or where the law requires.</li>
+    </ul>
+    <p>The services named here may process information outside your country, including in the United States. They are
+      established providers with their own safeguards for international transfers.</p>
+
+    <h2 id="retention">How long we keep it</h2>
+    <ul class="bul">
+      <li>Everything the extension stores in your browser stays there until you clear it, sign out, or remove the extension,
+        as described above.</li>
+      <li>Your account, pass record and payment records are kept while you have an account, and deleted when it is deleted.</li>
+      <li>Records of refunds and of payment events that needed settling by hand are not linked to your account id and are kept
+        after an account is deleted for as long as tax and accounting rules require, and no longer than 10 years, so that payments and refunds stay accountable.</li>
+      <li>Emails you send us are kept as long as needed to deal with your request and any follow-up.</li>
+      <li>PayMongo, Google and Supabase keep their own records under their own policies.</li>
+    </ul>
+
+    <h2 id="rights">Your rights</h2>
+    <p>Depending on where you live — for example under the Philippine Data Privacy Act of 2012, the EU or UK GDPR, or Californian
+      law — you may have the right to ask what personal information we hold about you, to receive a copy, to have it corrected or
+      deleted, to object to or restrict how it is used, and to withdraw consent where we rely on it. Email us to use any of these
+      rights; we may need to confirm the request comes from the account holder. You may also complain to your data protection
+      authority, such as the National Privacy Commission in the Philippines, or the authority where you live.</p>
+
+    <h2 id="children">Children</h2>
+    <p>Downthread is not intended for anyone under 18, and we do not knowingly hold information about children. If you believe
+      a child has created an account, write to us and it will be deleted.</p>
+
+    <h2 id="delete">Deleting your account</h2>
     <p>Signing out removes the token and the cached answer from your browser immediately. To have
       the account itself deleted — your email address and pass record — write to the address
       below and it will be removed, along with anything attached to it. Exports you have already
       saved are yours and were never ours to delete.</p>
+    <ol class="num">
+      <li>Email <a href="mailto:downthread.support@gmail.com?subject=Delete%20my%20account">downthread.support@gmail.com</a>
+        with the subject "Delete my account", from the Google account address you signed in with, or including it.</li>
+      <li>We may ask you to confirm the request comes from you.</li>
+      <li>We delete your account, your pass record and the payment records linked to it, and confirm by email. Any pass still
+        running ends when the account is deleted.</li>
+      <li>Remove the extension, or sign out, to clear what it stored in your browser.</li>
+    </ol>
 
     <h2 id="contact">Changes and contact</h2>
-    <p>If this policy changes, the updated version appears on this page and the date changes with it.</p>
-    <p><strong>Contact:</strong> <a href="mailto:downthread.support@gmail.com">downthread.support@gmail.com</a>
+    <p>If this policy changes, the updated version appears on this page and the date changes with it. If a change affects how
+      we use information we already hold, we will say so here before it applies.</p>
+    <p><strong>Contact:</strong> Alvin Rey B Baydal, operator of Downthread —
+      <a href="mailto:downthread.support@gmail.com">downthread.support@gmail.com</a>
       for support, questions about this policy, or to have your account deleted.</p>
-    <p class="dim" style="font-size:14.5px">Last updated 18 November 2026. Extension version 3.62.1.</p>
+    <p class="dim" style="font-size:14.5px">Last updated 12 December 2026. Extension version 3.64.8.
+      See also the <a class="guide-link" href="terms.html">Terms and Conditions</a> and the
+      <a class="guide-link" href="refunds.html">Refund Policy</a>.</p>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>Downthread — built for research teams working with public comment data.</div>
-    <nav>
-      <a href="index.html">How it works</a>
-      <a href="privacy.html#contact">Contact</a>
-    </nav>
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="icon.png" alt=""> Downthread</a>
+      <span>A Chrome extension that exports the comments on a Facebook, YouTube, TikTok, Instagram or X post to a CSV or JSON file in your own browser.</span>
+      <span>Operated by Alvin Rey B Baydal. <a href="mailto:downthread.support@gmail.com">downthread.support@gmail.com</a></span>
+    </div>
+    <div class="foot-cols">
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="index.html#data">Features</a>
+        <a href="index.html#platforms">Supported platforms</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="youtube-api-key.html">YouTube API key guide</a>
+        <a href="https://chromewebstore.google.com/detail/bbjhkmainlkhbjobciniddmndbjagfmn">Chrome Web Store</a>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <a href="support.html">Support</a>
+        <a href="support.html#payments">Payments and activation</a>
+        <a href="support.html#delete">Delete my account</a>
+        <a href="mailto:downthread.support@gmail.com">Email us</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="terms.html">Terms and Conditions</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="refunds.html">Refund Policy</a>
+      </nav>
+    </div>
+    <p class="foot-fine">Downthread is independent software. It is not affiliated with, endorsed by or sponsored by Meta,
+      Google, YouTube, TikTok or X; their names are used only to say which sites it works with.</p>
   </div>
 </footer>
 
