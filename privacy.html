@@ -73,6 +73,13 @@
       ("we", "us"). Contact: <a href="mailto:downthread.support@gmail.com">downthread.support@gmail.com</a>. This policy
       covers the Downthread extension, a Downthread account, and this website.</p>
 
+    <h2 id="limited-use">Limited Use of user data</h2>
+    <p>Downthread follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>,
+      including its Limited Use requirements. We use data only to provide and improve the features you use,
+      such as exporting comments, signing in, and managing pass access. We share data with service providers
+      only as needed for these features, security or legal obligations. We do not sell user data or use it
+      for advertising, credit decisions or lending.</p>
+
     <h2 id="reads">What it reads</h2>
     <p>When you export a post, the extension reads the comment data that page is already receiving
       from its own site — the same responses your browser loads as you scroll. It works only inside
@@ -190,7 +197,7 @@
             signed-in browsers if you use Chrome sync</td>
           <td data-label="Where">Your browser's extension storage</td>
           <td data-label="Why">So you are not asked to sign in repeatedly, and so an export still
-            works when the network does not; the checkout note makes a purchase show within minutes.
+            works when the network does not; the checkout note helps us check for a purchase. During a browser session, the Gumroad reminder uses your account ID, selected pass, previous access dates and a deadline to check for updates for up to 24 hours. You can dismiss it at any time.
             Signing out deletes all three.</td>
         </tr>
         <tr>
@@ -284,14 +291,14 @@
       <li><strong>If you have an account:</strong> requests to <code>supabase.co</code>, our
         database, to sign you in and to ask whether your pass is still running. These carry your
         sign-in token and nothing else — no comment text, no post address, no page you visited.
-        When you look at the price or press Subscribe, the request also carries your browser's time
+        In versions with peso checkout enabled, when you look at the peso price or press Subscribe, the request also carries your browser's time
         zone setting (for example <code>Asia/Manila</code>), used only to decide whether a regional
         rate applies. It is not stored. A discount code you apply is sent with it, to be checked, and
         recorded only when you press Subscribe with it (above). Starting the free bulk export trial sends one more request,
         recording that you used it: the batch's id and how many links it has, never the links. "Pay … USD with Gumroad"
         sends the pass you chose and gets back the Gumroad page to open; "Activate" sends the license key you typed, to be
         checked with Gumroad.</li>
-      <li><strong>Without a pass:</strong> when the popup opens, one request to <code>supabase.co</code>
+      <li><strong>Without a pass, in versions with peso checkout enabled:</strong> when the popup opens, one request to <code>supabase.co</code>
         asks what Premium costs where you are, for the offer shown at the top of the popup. It carries
         your browser's time zone setting and nothing else — no account, no sign-in token, no page you
         visited — and it is not stored. An offer you dismiss is remembered in this browser only.</li>
@@ -350,20 +357,19 @@
         <tr><td>Site access to facebook.com, youtube.com, tiktok.com, instagram.com, x.com and
             twitter.com</td>
           <td data-label="Reason">These are the sites it exports from. It reads the comment responses
-            those pages already receive. It has no access to any other site.</td></tr>
+            those pages already receive. The two API hosts below support YouTube exports and account features.</td></tr>
         <tr><td><code>sidePanel</code></td>
-          <td data-label="Reason">To show the bulk export page in Chrome's side panel, beside the Facebook
+          <td data-label="Reason">To show the bulk export page beside the Facebook, Instagram or TikTok
             tab it works in. It opens only when you choose Bulk export.</td></tr>
         <tr><td><code>downloads</code> (optional)</td>
           <td data-label="Reason">Asked for the first time you start or save a bulk export batch, and
-            not before. It saves the batch's files to Downloads/fb-bulk without Facebook asking to allow
-            several downloads. Single exports do not use it.</td></tr>
+            not before. It saves the batch's files to Downloads/fb-bulk. Single exports do not use it.</td></tr>
         <tr><td><code>identity</code></td>
           <td data-label="Reason">To open the Google sign-in window when you choose to create an
             account. Unused until you press sign in.</td></tr>
         <tr><td>Site access to <code>supabase.co</code></td>
-          <td data-label="Reason">Our database: where an account is created and where the extension
-            asks whether your pass is still running.</td></tr>
+          <td data-label="Reason">To sign in, check pass and trial access, request a checkout link and
+            verify a Gumroad license key when you choose Activate.</td></tr>
         <tr><td>Site access to <code>googleapis.com</code></td>
           <td data-label="Reason">To call the official YouTube Data API with your key.</td></tr>
       </tbody>

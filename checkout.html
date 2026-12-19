@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to pay and activate a pass — Downthread</title>
+<meta name="description" content="Choose a Downthread pass, pay once on Gumroad and check your access in the extension.">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.checkout-map{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:clamp(22px,4vw,62px);align-items:start;margin:42px 0}
+.checkout-map figure{margin:0;min-width:0}
+.checkout-shot{display:block;position:relative;border:1px solid var(--hair-soft);border-radius:14px;overflow:hidden}
+.checkout-shot img{width:100%;height:auto;display:block}
+.checkout-shot span,.guide-steps b{display:inline-grid;place-items:center;border-radius:50%;background:#8ff2dc;color:#081621;font:700 14px/1 var(--mono);width:26px;height:26px}
+.checkout-shot span{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #081621}
+.checkout-map figcaption{color:var(--fg-2);font-size:14px;margin-top:12px}
+.guide-steps{list-style:none;padding:0;margin:0;display:grid;gap:20px}
+.guide-steps li{position:relative;padding-left:40px}
+.guide-steps b{position:absolute;left:0;top:0}
+.guide-steps strong{display:block;margin-bottom:3px}
+@media(max-width:860px){.checkout-map{grid-template-columns:1fr}}
+@media(max-width:560px){.checkout-shot span{width:17px;height:17px;font-size:11px;box-shadow:0 0 0 1px #081621}}
+</style>
+</head>
+<body>
+<div class="mesh" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="nav">
+  <div class="nav-pill">
+    <a class="brand" href="index.html"><img src="icon.png" alt=""> Downthread</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#data">Features</a>
+      <a href="index.html#platforms">Platforms</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a class="btn btn-primary" href="index.html#get">Install
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9m0 0 3.4-3.4M8 11 4.6 7.6M2.5 13.5h11"/></svg></span>
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</div>
+
+<div class="sheet">
+  <a href="index.html#data">Features</a>
+  <a href="index.html#platforms">Platforms</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="index.html#faq">FAQ</a>
+  <a href="support.html">Support</a>
+  <a href="index.html#get">Install</a>
+  <div class="sheet-legal">
+    <a href="terms.html">Terms and Conditions</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="refunds.html">Refund Policy</a>
+  </div>
+</div>
+
+<main class="wrap doc">
+  <span class="eyebrow"><span class="dot"></span> Checkout guide</span>
+  <h1 class="h-lead" style="margin:24px 0">Buy a pass and get started</h1>
+  <div class="status" role="note"><i aria-hidden="true"></i><p style="margin:0"><strong>Version 3.65.0 is not released yet.</strong> New purchases are closed until launch. Existing passes keep working.</p></div>
+  <p class="lede">Choose a 30-day or 365-day pass. You pay once. There’s no automatic renewal.</p>
+  <h2>Choose your pass in Downthread</h2>
+  <p>Open version 3.65.0 or later and sign in with the Google account you want to use. Under <strong>Manage access</strong>, choose Premium or Premium + Bulk and the number of days. Check the <a href="pricing.html">price</a> and <a href="refunds.html">refund terms</a>, then select <strong>Pay with Gumroad</strong> at the displayed price. Checkout opens in a new tab.</p>
+  <h2>Review your Gumroad checkout</h2>
+  <div class="checkout-map">
+    <figure>
+      <a class="checkout-shot" href="brand/gumroad-checkout.png" target="_blank" rel="noopener" aria-label="Open the full-size example checkout">
+        <img src="brand/gumroad-checkout.png" width="1440" height="1050" alt="Example Premium 30-day checkout with gift off, No Tip selected and Philippine pesos detected.">
+        <span style="left:48%;top:18%">1</span><span style="left:38%;top:36%">2</span>
+        <span style="left:45%;top:60%">3</span><span style="left:91%;top:13%">4</span>
+        <span style="left:91%;top:46%">5</span>
+      </a>
+      <figcaption>Open the image to zoom in. The peso amount is an example. Currency, taxes and payment options may vary.</figcaption>
+    </figure>
+    <ol class="guide-steps">
+      <li><b>1</b><strong>Check the version</strong>Confirm the plan, length and quantity of one. Leave “Give as a gift” off for your own pass.</li>
+      <li><b>2</b><strong>Skip the tip</strong>Choose “No Tip” to keep the tip at zero. It’s optional.</li>
+      <li><b>3</b><strong>Review the total</strong>Use Currency to compare the local amount with US dollars. Check the final total before paying.</li>
+      <li><b>4</b><strong>Enter your details</strong>Use an email you can access for your receipt and license key. Enter your name and country.</li>
+      <li><b>5</b><strong>Pay once</strong>Enter your card details on gumroad.com. Saving your information with Link is optional. Review the total and press Pay once.</li>
+    </ol>
+  </div>
+  <h2>Check your access</h2>
+  <p>Reopen Downthread with the same Google account. Under <strong>Manage access</strong>, keep the popup open while it checks, or select <strong>Check payment status</strong>. Look for the new Premium end date and, if included, the Bulk end date. Select <strong>Start exporting</strong> to return to the main controls.</p>
+  <h2>Paid but still waiting?</h2>
+  <p>Don’t buy a second pass. Open your Gumroad receipt, follow the link to your purchase and copy the license key. In Downthread, confirm the account, paste the key under <strong>Manage access</strong> and choose <strong>Activate</strong>. This also works if you bought directly on Gumroad. Each purchase links to one account.</p>
+  <p>If you see “card number is incomplete”, check the card field on Gumroad. If you’re unsure whether payment went through, check your inbox and spam folder for a receipt before retrying.</p>
+  <p>Still stuck? Email <a href="mailto:downthread.support@gmail.com">downthread.support@gmail.com</a> with your order number and the message you see. Keep your key, card details and verification codes private. <a href="support.html#payments">More payment help</a></p>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="icon.png" alt=""> Downthread</a>
+      <span>A Chrome extension that exports the comments on a Facebook, YouTube, TikTok, Instagram or X post to a CSV or JSON file in your own browser.</span>
+      <span>Operated by Alvin Rey B Baydal. <a href="mailto:downthread.support@gmail.com">downthread.support@gmail.com</a></span>
+    </div>
+    <div class="foot-cols">
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="index.html#data">Features</a>
+        <a href="index.html#platforms">Supported platforms</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="youtube-api-key.html">YouTube API key guide</a>
+        <a href="https://chromewebstore.google.com/detail/bbjhkmainlkhbjobciniddmndbjagfmn">Chrome Web Store</a>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="support.html#payments">Payments and activation</a>
+        <a href="support.html#delete">Delete my account</a>
+        <a href="mailto:downthread.support@gmail.com">Email us</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="terms.html">Terms and Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refunds.html">Refund Policy</a>
+      </nav>
+    </div>
+    <p class="foot-fine">Downthread is independent software. It is not affiliated with, endorsed by or sponsored by Meta,
+      Google, YouTube, TikTok or X; their names are used only to say which sites it works with.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
