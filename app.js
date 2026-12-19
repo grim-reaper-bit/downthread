@@ -6,6 +6,10 @@
   // Mark the document as scripted before anything else. The stylesheet keys every reveal off this,
   // so a page whose script never runs stays fully readable instead of invisible.
   document.documentElement.classList.add('js');
+  // If anything below throws before the reveal is set up, nothing would ever show the hidden sections:
+  // go back to the unscripted page, which hides nothing.
+  var unscripted = function () { document.documentElement.classList.remove('js'); };
+  window.addEventListener('error', unscripted);
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -103,6 +107,8 @@
   }
 
   /* ---- reveal on entry, staggered within a group --------------------- */
+  // Threshold 0, any part on screen: a share of the section's height is more than a whole phone screen
+  // on the legal pages, which then never appeared (tools/site-reveal-check.js).
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -110,7 +116,7 @@
       seen.unobserve(e.target);
       if (e.target.hasAttribute('data-demo')) countUp(e.target);
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
 
   $$('.rv').forEach(function (el, i) {
     // The stagger is per-parent, so a bento row cascades but the next section starts fresh.
@@ -121,6 +127,7 @@
     el.style.setProperty('--d', Math.min(pos, 5) * 0.07 + 's');
     seen.observe(el);
   });
+  window.removeEventListener('error', unscripted);
 
   /* ---- the hero demo ------------------------------------------------- */
   /* The final number is in the markup, so a blocked script or reduced motion shows 112 and never 0.
