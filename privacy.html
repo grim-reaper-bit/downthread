@@ -49,7 +49,7 @@
 
 <main class="wrap doc">
   <div class="rv">
-    <span class="eyebrow"><span class="dot"></span> Privacy Policy · Updated 12 December 2026</span>
+    <span class="eyebrow"><span class="dot"></span> Privacy Policy · Updated 19 December 2026</span>
     <h1 class="h-lead" style="margin:26px 0 24px">Your exports never leave your browser.</h1>
     <p class="lede">The comments you export are read in the tab you already have open and written
       straight to your Downloads folder. They are never uploaded, never sent to us, and never seen
@@ -146,8 +146,8 @@
             other than your browser. The links themselves are not sent.</td>
         </tr>
         <tr>
-          <td>If you buy a pass: for each payment, the payment processor's checkout and payment ids, the
-            amount, what was bought (Premium or the add-on, and for how many days), the dates it covers, and
+          <td>If you buy a pass: for each payment, the payment processor's checkout and payment ids (for
+            Gumroad, its sale id), the amount and currency, what was bought (Premium or the add-on, and for how many days), the dates it covers, and
             any refund of it</td>
           <td data-label="Where">Our database (Supabase)</td>
           <td data-label="Why">To apply the pass you paid for, to stop one payment being counted twice, to
@@ -161,6 +161,18 @@
           <td data-label="Where">Our database (Supabase)</td>
           <td data-label="Why">So the owner can settle it by hand and nothing paid for, or refunded, is
             lost.</td>
+        </tr>
+        <tr>
+          <td>If you pay with Gumroad: the one-time order code made when you press "Pay … USD with Gumroad"
+            (random, valid for 24 hours, naming no one outside our database); for each Gumroad sale, its sale id,
+            the account it was linked to and whether by that order code or by a license key you entered, the
+            option bought, the price in US dollars, whether it was refunded (and how much), disputed or a test
+            purchase, when it was made and when we last checked it with Gumroad, and a note if it needed checking
+            by hand; and when you entered a license key, the time and the result, not the key</td>
+          <td data-label="Where">Our database (Supabase)</td>
+          <td data-label="Why">To apply the pass you bought to your account and to no one else's, to apply refunds,
+            and to limit how often license keys can be tried. Gumroad's notices are checked and then reduced to
+            this; the email address they contain is not kept.</td>
         </tr>
         <tr>
           <td>If you subscribe with a discount code: your account id, the code, whether it is held for a
@@ -246,9 +258,10 @@
         your email address is not used for marketing or advertising. It is used for three things: to manage
         your account (it identifies you when you sign in and links your pass to you); for support (we write
         to it to answer you, including about a payment, a refund or a request about your account); and for
-        payment receipts (when you open a checkout, it is passed to PayMongo, which emails you the receipt
-        for your payment). Apart from the providers named in this policy that host the account (Supabase,
-        with sign-in through Google) and take payments (PayMongo), it is not shared with anyone, unless the
+        payment receipts (when you open a PayMongo checkout, it is passed to PayMongo, which emails you the receipt
+        for your payment; on Gumroad you type the address for your receipt yourself, and we pass Gumroad nothing about
+        you). Apart from the providers named in this policy that host the account (Supabase,
+        with sign-in through Google) and take payments (PayMongo and Gumroad), it is not shared with anyone, unless the
         law requires it.</li>
       <li><strong>No remote code.</strong> Everything it runs ships inside the extension package and
         is reviewable in the source repository. Nothing is fetched and executed at runtime.</li>
@@ -275,7 +288,9 @@
         zone setting (for example <code>Asia/Manila</code>), used only to decide whether a regional
         rate applies. It is not stored. A discount code you apply is sent with it, to be checked, and
         recorded only when you press Subscribe with it (above). Starting the free bulk export trial sends one more request,
-        recording that you used it: the batch's id and how many links it has, never the links.</li>
+        recording that you used it: the batch's id and how many links it has, never the links. "Pay … USD with Gumroad"
+        sends the pass you chose and gets back the Gumroad page to open; "Activate" sends the license key you typed, to be
+        checked with Gumroad.</li>
       <li><strong>Without a pass:</strong> when the popup opens, one request to <code>supabase.co</code>
         asks what Premium costs where you are, for the offer shown at the top of the popup. It carries
         your browser's time zone setting and nothing else — no account, no sign-in token, no page you
@@ -284,19 +299,28 @@
     <div class="callout"><strong>Who else is involved.</strong> Signing in uses Google, so Google
       knows you signed in to this extension — it is told nothing about what you export. Accounts and
       pass records are held by <a href="https://supabase.com/privacy">Supabase</a> on our
-      behalf. Payment is handled by <a href="https://www.paymongo.com/privacy">PayMongo</a>, who take your
+      behalf. Payment is handled by <a href="https://www.paymongo.com/privacy">PayMongo</a> (in pesos) or
+      <a href="https://gumroad.com/privacy">Gumroad</a> (in US dollars), who take your
       card or e-wallet details directly on their own checkout page; we never see them. What comes
       back to us is the payment record described in the table above, so the pass can be applied.</div>
 
     <h2 id="payments">Payments</h2>
-    <p><strong>In use today — PayMongo.</strong> Passes are bought inside the extension, in Philippine pesos, through
+    <p><strong>In pesos — PayMongo</strong> (temporarily unavailable). Passes can be bought inside the extension, in Philippine pesos, through
       <a href="https://www.paymongo.com/privacy">PayMongo</a>. When you press Subscribe, our server asks PayMongo to open a
       checkout for your account and you pay on PayMongo's own page. PayMongo collects your payment details, and the billing
       details its checkout asks for, under its own privacy policy. It then tells our server the payment succeeded, with the
       record listed in the table above. We never receive your card number, security code or e-wallet login.</p>
-    <p><strong>Planned, not in use — checkout in US dollars.</strong> We plan to offer checkout in US dollars. It is not
-      available, and no other payment provider processes Downthread payments today. Before it opens, this policy will be
-      updated to name the provider, what it collects and what it tells us.</p>
+    <p><strong>In US dollars — Gumroad.</strong> Passes can also be bought in US dollars through
+      <a href="https://gumroad.com/privacy">Gumroad</a>, which sells them as the merchant of record: it takes the payment,
+      charges any sales tax or VAT due, and sends the receipt. When you press "Pay … USD with Gumroad", our server makes a
+      one-time order code for your account and the extension opens Gumroad's product page with that code in its address. The
+      code is random and tells Gumroad nothing about you. On Gumroad's page you give Gumroad your email address, payment
+      details and the billing details its checkout asks for (such as your country, for tax), under Gumroad's own privacy
+      policy. Gumroad then notifies our server of the sale (its sale id, the option and price, the currency, whether it was
+      refunded, disputed or a test, its license key and the order code) and our server reads the sale back from Gumroad to
+      check it. We keep only the record listed in the table above; the email address in Gumroad's notice is not stored. If
+      a purchase was not linked to your account automatically, you can enter the license key from your Gumroad receipt in
+      the extension: it is sent to our server, checked with Gumroad and not stored.</p>
 
     <h2 id="website">This website</h2>
     <p>This website is a set of static pages hosted on GitHub Pages. It has no sign-in, no forms, no analytics, no advertising
@@ -369,17 +393,17 @@
         <a class="guide-link" href="#clearing">What signing out clears</a>, or remove the extension.</li>
       <li>Your account, your pass record and the payment records attached to your account are kept while you have an account,
         and deleted when it is deleted.</li>
-      <li>Three kinds of record are <strong>not</strong> removed automatically when an account is deleted: refund records (the
+      <li>Four kinds of record are <strong>not</strong> removed automatically when an account is deleted: refund records (the
         payment id, amount and outcome); payment events that needed settling by hand, kept as the payment processor sent them,
-        which include your account id and email address and can include billing details; and discount code uses, which include
-        your account id. They are kept so that payments, refunds, chargebacks and disputes can be settled, so that a payment,
+        which include your account id and email address and can include billing details; discount code uses, which include
+        your account id; and Gumroad sale records (above), from which the link to your account is removed. They are kept so that payments, refunds, chargebacks and disputes can be settled, so that a payment,
         refund or discount code is not counted twice, and for tax and accounting. We have not yet set a fixed retention period
         or a deletion procedure for these records, and nothing deletes them automatically, so at present they stay in our
         database. You can ask what we hold about you, or ask for its deletion, under
         <a class="guide-link" href="#rights">Your rights</a>; we answer each request individually and tell you what, if
         anything, has to be kept and why.</li>
       <li>Emails you send us are kept as long as needed to deal with your request and any follow-up.</li>
-      <li>PayMongo, Google and Supabase keep their own records under their own policies.</li>
+      <li>PayMongo, Gumroad, Google and Supabase keep their own records under their own policies.</li>
     </ul>
 
     <h2 id="rights">Your rights</h2>
@@ -417,7 +441,7 @@
     <p><strong>Contact:</strong> Alvin Rey B Baydal, operator of Downthread —
       <a href="mailto:downthread.support@gmail.com">downthread.support@gmail.com</a>
       for support, questions about this policy, or to have your account deleted.</p>
-    <p class="dim" style="font-size:14.5px">Last updated 15 December 2026. Extension version 3.64.9.
+    <p class="dim" style="font-size:14.5px">Last updated 19 December 2026. Extension version 3.65.0, the first with Gumroad, and earlier versions.
       See also the <a class="guide-link" href="terms.html">Terms and Conditions</a> and the
       <a class="guide-link" href="refunds.html">Refund Policy</a>.</p>
   </section>

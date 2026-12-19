@@ -381,9 +381,9 @@
   <div class="nots">
     <div class="shell rv"><div class="core pad card">
       <h3>An add-on to a pass</h3>
-      <p>Bulk export works while a Premium pass is running and ends with it. Bought on its own, it costs
-        about half a pass and is charged only for the days your pass has left. When you buy or renew a
-        pass, you can take it as Premium + Bulk.</p>
+      <p>Bulk export works while a Premium pass is running and ends with it. Take it together with a
+        pass, as Premium + Bulk. Adding it to a pass you already have, charged only for the days that pass
+        has left, is for peso payments only, so it is unavailable for now.</p>
     </div></div>
     <div class="shell rv"><div class="core pad card">
       <h3>Your first batch is free</h3>
@@ -436,7 +436,7 @@
       <h3>It sends nothing anywhere</h3>
       <p>No uploads of what you export, no analytics, no tracking. Your YouTube API key stays in
         your own browser storage. Accounts and payments do use services — Google to sign in,
-        Supabase to hold your account, PayMongo to take payment — and none of them are told which
+        Supabase to hold your account, PayMongo or Gumroad to take payment — and none of them are told which
         posts you export, or that you exported anything.</p>
     </div></div>
     <div class="shell rv"><div class="core pad card">
@@ -457,11 +457,11 @@
   </div>
 <!-- plans:start -->
 <div data-bill>
-  <div class="status" role="note"><i aria-hidden="true"></i><p style="margin:0"><b>On sale now, in Philippine pesos:</b> Premium ₱399 for 30 days or ₱3,990 for 365 days;
-    Premium + Bulk ₱598 or ₱5,980. Bought inside the extension through PayMongo:
-    <a class="guide-link" href="pricing.html#buy">how to buy today</a>.<br>
-    <b>The US dollar prices below are planned and not on sale yet.</b> Checkout in US dollars is not open yet; these
-    prices show what it is planned to cost.</p></div>
+  <div class="status" role="note"><i aria-hidden="true"></i><p style="margin:0"><b>Prices are in US dollars, paid through Gumroad, inside the extension:</b>
+    <a class="guide-link" href="pricing.html#buy">how to buy</a>. Payment opens with extension version 3.65.0, which is not
+    released yet. Until then no new pass can be bought; passes already bought keep working.<br>
+    <b>Paying in Philippine pesos through PayMongo is temporarily unavailable.</b> When it returns, the peso prices are
+    Premium ₱399 for 30 days or ₱3,990 for 365 days, and Premium + Bulk ₱598 or ₱5,980.</p></div>
   <div class="bill-row">
     <div class="bill" role="group" aria-label="Pass length">
       <button type="button" data-term="m" aria-pressed="true">30 days</button>
@@ -493,13 +493,13 @@
         <div class="plan-price"><b data-price>$6.99</b><span data-per>/ 30 days</span></div>
         <p class="plan-alt" data-alt>or $59.99 for 365 days · <span class="plan-save">29% less per day</span></p>
         <p class="plan-desc">No comment limit, on all five platforms, for as long as the pass runs.</p>
-        <p class="plan-php"><b>On sale now:</b> ₱399 / 30 days · ₱3,990 / 365 days, in the extension</p>
+        <p class="plan-php"><b>In pesos, temporarily unavailable:</b> ₱399 / 30 days · ₱3,990 / 365 days, in the extension</p>
         <ul class="ticks">
           <li>Everything in Free, without the 200-comment limit</li>
           <li>30 or 365 days from purchase; a second pass starts when the first ends</li>
           <li>Never renews: you are not charged again unless you buy again</li>
           <li>Sign in with Google to attach the pass to you</li>
-          <li class="no">Bulk export not included; add it any time while the pass runs</li>
+          <li class="no">Bulk export not included; choose Premium + Bulk for it</li>
         </ul>
         <div class="btns"><a class="btn" href="pricing.html#buy">How to buy <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9m0 0 3.4-3.4M8 11 4.6 7.6M2.5 13.5h11"/></svg></span></a></div>
       </div>
@@ -510,7 +510,7 @@
         <div class="plan-price"><b data-price>$9.99</b><span data-per>/ 30 days</span></div>
         <p class="plan-alt" data-alt>or $89.99 for 365 days · <span class="plan-save">26% less per day</span></p>
         <p class="plan-desc">Premium, plus Bulk export: many Facebook, Instagram and TikTok posts in one run, one merged file.</p>
-        <p class="plan-php"><b>On sale now:</b> ₱598 / 30 days · ₱5,980 / 365 days, in the extension</p>
+        <p class="plan-php"><b>In pesos, temporarily unavailable:</b> ₱598 / 30 days · ₱5,980 / 365 days, in the extension</p>
         <ul class="ticks">
           <li>Everything in Premium</li>
           <li>Bulk export (Facebook, Instagram, TikTok): paste post links into Chrome's side panel, exported one after another</li>
@@ -521,8 +521,15 @@
       </div>
     </div>
   </div>
-  <p class="plan-fine" style="margin-top:18px">Savings compare the price per day of a 365-day pass with a 30-day pass. When USD checkout opens,
-    any sales tax or VAT will depend on your location, and the checkout will show it and the total before you pay. No export can promise every comment: what Downthread can read depends on what each platform makes available to your session.</p>
+  <p class="plan-fine" style="margin-top:18px">Savings compare the price per day of a 365-day pass with a 30-day pass. On Gumroad,
+    any sales tax or VAT depends on your location, and the checkout shows it and the total before you pay. Gumroad may show
+    and charge the price in your local currency, converted from US dollars. No export can promise every comment: what Downthread can read depends on what each platform makes available to your session.</p>
+  <div class="status" style="margin-top:14px" role="note"><i aria-hidden="true"></i><p style="margin:0"><b>Refunds are conditional.</b> A duplicate payment
+      is refunded in full. If a pass does not activate, or the wrong pass is applied, we first activate or correct it, and
+      refund the payment (or the difference) if we cannot. If a problem on our side stops a paid feature working, we first try
+      to fix it; if we cannot within a reasonable time, you get a full refund when you tell us within 14 days of purchase, and
+      the unused days after that. Other requests are considered individually. Your consumer rights, including any right to
+      withdraw that the law gives you, always apply. <a class="guide-link" href="refunds.html">Refund Policy</a></p></div>
 </div>
 <!-- plans:end -->
 </section>
@@ -582,10 +589,10 @@
         of the group is what grants the access — the extension adds none of its own.</p></div></details>
 
     <details class="rv"><summary>What does bulk export cost, and what does the free trial include?<span class="pm"></span></summary>
-      <div class="ans"><p>Bulk export is an add-on to a Premium pass, not a separate subscription. Added
-        to a pass that is already running, it costs about half the pass's price, pro-rated to the days
-        that pass has left, and it ends when the pass does. Buying or renewing a pass, you can choose
-        Premium + Bulk. Neither renews itself. Signed in, your first batch of up to three links is free
+      <div class="ans"><p>Bulk export is an add-on to a Premium pass, not a separate subscription. Buying
+        or renewing a pass, you can choose Premium + Bulk: $9.99 for 30 days or $89.99 for 365 days. Adding
+        Bulk to a pass that is already running, pro-rated to the days it has left, is for peso payments
+        only, so it is unavailable for now. Bulk ends when the pass does, and neither renews itself. Signed in, your first batch of up to three links is free
         and has no comment limit; after that, a batch needs the add-on.</p></div></details>
 
     <details class="rv"><summary>How do I get it to the rest of the team?<span class="pm"></span></summary>
@@ -613,7 +620,7 @@
     </div>
     <p class="fine key-note">YouTube users add their own API key once.
       <a class="guide-link" href="youtube-api-key.html">Set up your YouTube API key <span aria-hidden="true">→</span></a></p>
-    <p class="fine">Chrome and Edge 116 or later, desktop. Free up to 200 comments per post. A pass lifts the cap for 30 days or a year — it does not renew itself, and you are never charged again without asking. Bulk export is an add-on to a pass; the first batch of three links is free. Pay with GCash, Maya, GrabPay, QR Ph or a card.</p>
+    <p class="fine">Chrome and Edge 116 or later, desktop. Free up to 200 comments per post. A pass lifts the cap for 30 or 365 days — it does not renew itself, and you are never charged again without asking. Bulk export is an add-on to a pass; the first batch of three links is free. Passes are paid in US dollars through Gumroad; paying in pesos is temporarily unavailable.</p>
   </div></div>
 </section>
 
